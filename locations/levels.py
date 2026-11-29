@@ -4,6 +4,8 @@ if TYPE_CHECKING:
     from ..world import World
 
 from .. import regions
+from ..conditions import required_level
+from ..options import RandomizeLevelUps
 from .location_container import LocationContainer
 from .location_registry import Location
 
@@ -34,6 +36,13 @@ class LevelsContainer(LocationContainer[Level]):
     def get_locations(self, world: "World") -> list[tuple[str, Location]]:
         locations = self.build_locations(world)
         return [(l.region, l) for l in locations]
+
+    def set_rules(self, world: "World"):
+        # Otherwise the experience alone reaches a level, which the bracket's own rule paces
+        if world.options.randomize_level_ups != RandomizeLevelUps.option_progressive_level_cap:
+            return
+        for loc in self.build_locations(world):
+            world.set_rule(world.get_location(loc.name), required_level(loc.level, world))
 
 
 LEVELS_CONTAINER = LevelsContainer()

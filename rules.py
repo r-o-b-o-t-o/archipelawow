@@ -60,9 +60,9 @@ def set_completion_conditions(world: "World") -> None:
     # Holding the zones is not the goal itself: the module counts a level goal once the character reaches the cap, and a
     # dungeonmaster goal once every dungeon is cleared, which takes the level the hardest one's achievement asks for
     if world.options.goal.value in Goal.level_goals:
-        rule &= required_level(world.level_cap())
+        rule &= required_level(world.level_cap(), world)
     else:
-        rule &= required_level(max(d.required_level or 0 for d in goal_dungeons if d.zone and d.zone.name in zone_names))
+        rule &= required_level(max(d.required_level or 0 for d in goal_dungeons if d.zone and d.zone.name in zone_names), world)
     world.set_completion_rule(rule)
 
 

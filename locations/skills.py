@@ -141,7 +141,7 @@ class SkillsContainer(LocationContainer[Skill]):
         zones_in_pool = ZONES_CONTAINER.build_pool(world)
         starting_zones = ZONES_CONTAINER.get_precollected_items(world)
         for loc in self.build_locations(world):
-            rule: Rule = required_level(loc.level)
+            rule: Rule = required_level(loc.level, world)
             item = skills[loc.data.id]
             if item is not None:
                 rule &= Has(item)

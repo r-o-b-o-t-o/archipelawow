@@ -326,7 +326,7 @@ class QuestsContainer(LocationContainer[Quest]):
             # zones open at, and stands alone because a quest with no zone left in the pool still has a
             # level, and its region gates just the bracket floor
             required_zones = [z for z in q.required_zones if z in zones_in_pool]
-            level_rule = required_level(max([q.required_level, *[z.level(world) for z in required_zones]]))
+            level_rule = required_level(max([q.required_level, *[z.level(world) for z in required_zones]]), world)
             spells = [spell_names[spell] for spell in sorted(q.required_spells)]
             world.set_rule(world.get_location(q.name), HasAll(*[z.name for z in required_zones], *spells) & level_rule)
 

@@ -34,7 +34,7 @@ These are the actions you take in-game to send rewards to yourself or other play
 - **Faction Leaders**: Greeting your faction's leaders with `/hi` or `/salute`
 - **Quests**
 - **Exploration**: Discovering the subzones the exploration achievements ask for
-- **Experience Gains**: Gaining experience completes checks but doesn't level up your character normally - your actual level stays the same until you receive level-up rewards
+- **Experience Gains**: Gaining experience completes checks
 - **Spell Training**: Buying the first rank of a class spell, a weapon skill or a riding rank from your trainer sends a check instead of teaching it
 - **Weapon Skills & Defense**: Raising skills to several level caps sends checks
 - **Stone Shop**: The Archipelago Stone sells checks for gold
@@ -43,7 +43,7 @@ These are the actions you take in-game to send rewards to yourself or other play
 - **Items**: Receive powerful gear and artifacts at unexpected times
 - **Heirlooms**: An heirloom chest, shoulders and trinket for the role you play, the Dread Pirate Ring, and up to three heirloom weapons you pick in the Archipelago Stone's Preferences
 - **Zone Unlocks**: Access new areas through randomized progression
-- **Level Ups**: Increase your character level - these can be sent by other players or by completing location checks
+- **Level Ups**: Increase your character level
 - **Spells & Skills**: The first rank of each class spell, plus the weapon skills your class can learn, arrive from the multiworld - once you have a first rank, your trainer sells the higher ones as usual
 - **Progressive Riding Skill**
 - **Progressive Upgrades**: Movement speed and experience rate bonuses to help you progress faster

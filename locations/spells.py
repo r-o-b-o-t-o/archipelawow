@@ -79,7 +79,7 @@ class SpellsContainer(LocationContainer[Spell]):
             # The region only gates the bracket floor, while a trainer refuses to teach a spell one
             # level early, so the exact level is a rule of its own. A weapon master asks for no level
             # at all for most of what it sells, which leaves nothing to say.
-            rule: Rule = required_level(loc.data.req_level)
+            rule: Rule = required_level(loc.data.req_level, world)
 
             # Anything a mount trainer sells is priced in riding skill: a rank is only sold to a
             # character holding the one below it, and Cold Weather Flying only to one that has

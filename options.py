@@ -72,15 +72,29 @@ class Goal(Choice):
     ]
 
 
-class RandomizeLevelUps(DefaultOnToggle):
+class RandomizeLevelUps(Choice):
     """
-    Shuffle the Level Up items into the multiworld.
+    How your character gains levels.
 
-    No: each "Level" location holds a Level Up, so earning the experience for a level gives you that level, as in the base game.
-    Yes: your Level Ups can be found anywhere in the multiworld, and the "Level" locations can hold any item.
+    Progressive Level Cap: experience levels you up as in the base game, up to a level cap that raises with each Progressive Level Cap item received.
+    Shuffle Level-Ups: your Level Ups can be found as items anywhere in the multiworld.
+    Normal: each "Level" location holds a Level Up, so earning the experience for a level gives you that level, as in the base game.
     """
 
-    display_name = "Shuffle level-ups"
+    display_name = "Level-ups"
+
+    # The values of the toggle this option used to be
+    option_progressive_level_cap = 2
+    option_shuffle_level_ups = 1
+    option_normal = 0
+    alias_false = 0
+    alias_true = 1
+
+    default = option_progressive_level_cap
+
+    @classmethod
+    def get_option_name(cls, value: int) -> str:
+        return "Shuffle Level-Ups" if value == cls.option_shuffle_level_ups else super().get_option_name(value)
 
 
 class RerollableChoice(Choice):

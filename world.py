@@ -124,6 +124,7 @@ class World(BaseWorld):
                 "character_race",
                 "character_class",
                 "death_link",
+                "randomize_level_ups",
                 "gear_reward_level_window",
                 "spells_randomize_starter_abilities",
                 "scroll_of_divination_hints",

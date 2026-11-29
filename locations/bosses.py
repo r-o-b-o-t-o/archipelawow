@@ -54,7 +54,7 @@ class BossesContainer(LocationContainer[Boss]):
 
     def set_rules(self, world: "World"):
         for boss in self.build_locations(world):
-            world.set_rule(world.get_location(boss.name), has_zone(boss.zone, world) & required_level(boss.required_level))
+            world.set_rule(world.get_location(boss.name), has_zone(boss.zone, world) & required_level(boss.required_level, world))
 
 
 BOSSES_CONTAINER = BossesContainer()

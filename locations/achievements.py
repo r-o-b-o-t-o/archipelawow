@@ -62,7 +62,7 @@ class AchievementsContainer(LocationContainer[Achievement]):
         zones_in_pool = ZONES_CONTAINER.build_pool(world)
         starting_zones = ZONES_CONTAINER.get_precollected_items(world)
         for ach in self.build_locations(world):
-            rule: Optional[Rule] = required_level(ach.required_level) if ach.required_level else None
+            rule: Optional[Rule] = required_level(ach.required_level, world) if ach.required_level else None
 
             # The zone's bracket already asks for it, but the launcher's tracker opens a bracket on its level alone
             if ach.zone:
