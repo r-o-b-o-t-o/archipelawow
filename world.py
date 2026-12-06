@@ -44,6 +44,7 @@ class World(BaseWorld):
 
     # Copies of each item dropped from an overflowing pool, by name -- see ItemRegistry.trim_pool
     trimmed_items: Counter[str]
+    logic: dict[str, Any]
 
     def generate_early(self) -> None:
         self.trimmed_items = Counter()
@@ -109,6 +110,11 @@ class World(BaseWorld):
     def create_items(self) -> None:
         self.items.create_all_items(self)
 
+    def generate_basic(self) -> None:
+        # Not in fill_slot_data: from pre_fill on, other worlds may wrap our rules in plain functions the export cannot read
+        # (SlotLock does, to lock a slot behind its unlock item). The tracker only needs our own rules.
+        self.logic = export_logic(self)
+
     def create_item(self, name: str):
         data = self.items.get_item_by_name(name)
         if data is None:
@@ -137,7 +143,7 @@ class World(BaseWorld):
             "items": self.items.get_slot_data(self),
             "goal": self.options.goal.value,
             "maxlevel": self.level_cap(),
-            "logic": export_logic(self),
+            "logic": self.logic,
         }
 
     def level_cap(self) -> int:
